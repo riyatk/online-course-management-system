@@ -84,6 +84,8 @@ Generate automatically using:
 pip freeze > requirements.txt
 
 # Project Structure
+
+
 onlinecourse/
 │
 ├── courses/
@@ -92,6 +94,8 @@ onlinecourse/
 ├── media/
 ├── manage.py
 └── requirements.txt
+
+
 
 # Github Submission
 
