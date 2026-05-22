@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card p-3 bg-primary text-white shadow-sm">
+            <h4>Total Students</h4>
+            <h2>{{ total_students }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 bg-success text-white shadow-sm">
+            <h4>Total Courses</h4>
+            <h2>{{ total_courses }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 bg-warning text-dark shadow-sm">
+            <h4>Total Enrollments</h4>
+            <h2>{{ total_enrollments }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<!-- Chart Section -->
+
+<div class="card mt-5 p-4 shadow-sm">
+    <h4 class="mb-4">Dashboard Analytics</h4>
+
+    <canvas id="myChart"></canvas>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('myChart');
+
+new Chart(ctx, {
+    type: 'bar',
+
+    data: {
+        labels: ['Students', 'Staff', 'Courses', 'Enrollments','Assignments','Exams'],
+
+        datasets: [{
+            label: 'System Statistics',
+
+            data: [
+                parseInt("{{ total_students }}"),
+                parseInt("{{ total_staff }}"),
+                parseInt("{{ total_courses }}"),
+                parseInt("{{ total_enrollments }}"),
+                parseInt("{{ total_assignments }}"),
+                parseInt("{{ total_exams }}")
+            ]
+        }]
+    },
+
+    options: {
+        responsive: true,
+
+        plugins: {
+            legend: {
+                display: true
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}

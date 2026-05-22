@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">
+        {{ course.title }} Videos
+    </h2>
+
+    {% for item in unlocked_videos %}
+
+        <div class="card p-4 mb-4 shadow-sm">
+
+            <h4>
+                {{ item.video.title }}
+            </h4>
+
+            <p>
+                {{ item.video.description }}
+            </p>
+
+            <p>
+                Duration:
+                {{ item.video.duration_minutes }}
+                mins
+            </p>
+
+            {% if item.unlocked %}
+
+                <video width="100%"
+                       controls>
+
+                    <source
+                        src="{{ item.video.video.url }}"
+                        type="video/mp4">
+
+                </video>
+
+            {% else %}
+
+                <div class="alert alert-warning">
+
+                    Locked 🔒
+
+                    <br>
+
+                    Available after
+                    {{ item.video.unlock_after_days }}
+                    days.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

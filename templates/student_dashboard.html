@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2>My Courses</h2>
+
+    <div class="row">
+        {% for course in courses %}
+        <div class="col-md-6">
+
+            <div class="card p-3 mb-4">
+                <h4>{{ course.title }}</h4>
+                <p>{{ course.description|truncatewords:15 }}</p>
+
+                <!--  ASSIGNMENTS -->
+                <h5 class="mt-3">Assignments</h5>
+
+                {% for a in course.assignment_set.all %}
+                    <div class="border p-2 mb-2 rounded">
+                        <strong>{{ a.title }}</strong><br>
+                        <small>{{ a.description }}</small><br>
+                        <span class="text-danger">Due: {{ a.due_date }}</span>
+                    </div>
+                {% empty %}
+                    <p class="text-muted">No assignments available</p>
+                {% endfor %}
+
+                <!--  EXAMS -->
+                <h5 class="mt-3">Exams</h5>
+
+                {% for exam in course.exam_set.all %}
+                    <div class="border p-2 mb-2 rounded">
+                        <strong>{{ exam.title }}</strong><br>
+
+                        <a href="{% url 'start_exam' exam.id %}" 
+                           class="btn btn-sm btn-primary mt-2">
+                            Start Exam
+                        </a>
+                    </div>
+                {% empty %}
+                    <p class="text-muted">No exams available</p>
+                {% endfor %}
+
+                <a href="{% url 'course_videos' course.id %}"
+                class="btn btn-primary">
+                    Watch Videos
+                </a>
+
+            </div>
+
+        </div>
+        {% empty %}
+        <p>You have not enrolled in any courses.</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

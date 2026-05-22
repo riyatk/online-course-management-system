@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-5">
+
+    <h3>{{ exam.title }}</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success">Add Question</button>
+    </form>
+
+    <hr>
+
+<h5 class="mt-4">Questions</h5>
+
+{% for q in questions %}
+
+<div class="card p-3 mb-3">
+
+    <strong>
+        {{ q.question_text }}
+    </strong>
+
+    <hr>
+
+    <p>A. {{ q.option1 }}</p>
+    <p>B. {{ q.option2 }}</p>
+    <p>C. {{ q.option3 }}</p>
+    <p>D. {{ q.option4 }}</p>
+
+    <!-- <p class="text-success">
+        Correct Answer:
+        {{ q.correct_answer }}
+    </p> -->
+
+    <a href="{% url 'edit_question' q.id %}"
+       class="btn btn-warning btn-sm">
+
+       Edit
+    </a>
+
+    <!-- <a href="{% url 'delete_question' q.id %}"
+       class="btn btn-danger btn-sm">
+
+       Delete
+    </a> -->
+    <a href="#"
+    class="btn btn-danger btn-sm mb-2 w-100"
+    data-url="{% url 'delete_question' q.id %}"
+    data-name="{{ q.question_text }}"
+    onclick="openDeleteModal(this.dataset.url, this.dataset.name)">
+        Delete
+    </a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

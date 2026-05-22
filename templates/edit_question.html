@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h3>Edit Question</h3>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button class="btn btn-primary">
+                Update Question
+            </button>
+
+            <a href="{% url 'add_question' question.exam.id %}"
+               class="btn btn-secondary">
+
+               Back
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

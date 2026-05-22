@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2>Exam Result</h2>
+
+    <h4 class="mb-4">
+        Score: {{ score }}/{{ total }}
+    </h4>
+
+    {% for r in results %}
+
+        <div class="card p-3 mb-3">
+
+            <h5>{{ r.question }}</h5>
+
+            <p>
+                <strong>Your Answer:</strong>
+                {{ r.student_answer }}
+            </p>
+
+            <p>
+                <strong>AI Correct Answer:</strong>
+                {{ r.ai_correct_answer }}
+            </p>
+
+            {% if r.is_correct %}
+
+                <div class="alert alert-success">
+                    Correct ✅
+                </div>
+
+            {% else %}
+
+                <div class="alert alert-danger">
+                    Incorrect ❌
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

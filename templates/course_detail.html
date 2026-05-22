@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+
+    <div class="card p-4 mb-4 shadow-sm">
+        <h2>{{ course.title }}</h2>
+
+        <p class="text-muted">
+             Created by: {{ course.created_by.username }}
+        </p>
+
+        <p>{{ course.description }}</p>
+
+        <p>
+            Average Rating:
+            {% if avg_rating %}
+                {{ avg_rating|floatformat:1 }} / 5
+            {% else %}
+                No ratings yet
+            {% endif %}
+        </p>
+
+
+        <a href="{% url 'enroll_course' course.id %}" class="btn btn-success">
+            Enroll Now
+        </a>
+    </div>
+    <h4 class="mt-4">Assignments</h4>
+
+    {% for a in course.assignment_set.all %}
+        <div class="card p-2 mb-2">
+            <h6>{{ a.title }}</h6>
+            <p>{{ a.description }}</p>
+            <small>Due: {{ a.due_date }}</small>
+        </div>
+    {% empty %}
+        <p>No assignments</p>
+    {% endfor %}
+
+
+    <div class="card p-4 mb-4 shadow-sm">
+        <h4>Leave a Review</h4>
+
+        {% if not user_review %}
+        <form method="POST">
+            {% csrf_token %}
+
+            <label class="mb-2">Rating:</label>
+            <select name="rating" class="form-control">
+                <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+                <option value="4">⭐⭐⭐⭐ (4)</option>
+                <option value="3">⭐⭐⭐ (3)</option>
+                <option value="2">⭐⭐ (2)</option>
+                <option value="1">⭐ (1)</option>
+            </select>
+
+            <br>
+
+            <textarea name="comment" class="form-control"
+                      placeholder="Write your review..." required></textarea>
+
+            <br>
+
+            <button type="submit" class="btn btn-primary">
+                Submit Review
+            </button>
+        </form>
+
+        {% else %}
+        <p class="text-success">You already reviewed this course</p>
+        {% endif %}
+    </div>
+
+    <div class="card p-4 shadow-sm">
+        <h4>Student Reviews</h4>
+
+        {% for review in reviews %}
+        <div class="border-bottom mb-3 pb-2">
+
+            <strong>{{ review.user.username }}</strong><br>
+
+            <span>
+                {% for i in "12345"|slice:":review.rating" %}
+                    ⭐
+                {% endfor %}
+            </span>
+
+            <p class="mt-2">{{ review.comment }}</p>
+
+            <small class="text-muted">
+                {{ review.created_at|date:"M d, Y" }}
+            </small>
+        </div>
+
+        {% empty %}
+        <p>No reviews yet. Be the first to review!</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

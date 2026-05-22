@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Courses</h2>
+
+<!-- <form method="GET" class="mb-3">
+    <input type="text" name="q" placeholder="Search courses..." 
+           value="{{ request.GET.q }}" class="form-control">
+</form> -->
+
+{% if request.user.role == 'admin' or request.user.role == 'staff' %}
+    <a href="{% url 'create_course' %}" class="btn btn-primary mb-3">Create Course</a>
+{% endif %}
+
+<div class="row">
+
+{% for course in courses %}
+    <div class="col-md-4">
+        <div class="card p-3 mb-3 shadow-sm">
+
+            <h5>
+                <a href="{% url 'course_detail' course.id %}" class="text-decoration-none">
+                    {{ course.title }}
+                </a>
+            </h5>
+
+            <p>{{ course.description|truncatewords:12 }}</p>
+            <small class="text-muted">
+                Created by: {{ course.created_by.username }}
+            </small>
+
+            <br><br>
+            {% if not request.user.is_authenticated %}
+
+            <a href="{% url 'enroll_course' course.id %}"
+            class="btn btn-success btn-sm">
+                Enroll
+            </a>
+
+            {% elif request.user.role == 'student' %}
+
+                {% if course.id not in enrolled_courses %}
+
+                <a href="{% url 'enroll_course' course.id %}"
+                class="btn btn-success btn-sm">
+                    Enroll
+                </a>
+
+                {% else %}
+
+                <button class="btn btn-secondary btn-sm" disabled>
+                    Enrolled
+                </button>
+
+                {% endif %}
+
+            {% endif %}
+
+            {% if request.user == course.created_by or request.user.role == 'admin' %}
+                <a href="{% url 'update_course' course.id %}" class="btn btn-warning btn-sm">Edit</a>
+                <!-- <a href="{% url 'delete_course' course.id %}" class="btn btn-danger btn-sm">Delete</a> -->
+                <a href="#"
+                class="btn btn-danger btn-sm"
+                data-url="{% url 'delete_course' course.id %}"
+                data-name="{{ course.title }}"
+                onclick="openDeleteModal(this.dataset.url, this.dataset.name)">
+                Delete
+                </a>
+            {% endif %}
+
+        </div>
+    </div>
+
+{% empty %}
+    <p>No courses found.</p>
+{% endfor %}
+
+</div>
+
+{% endblock %}
